@@ -1,0 +1,737 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Loan Application | Prime Ledger Group</title>
+
+    <meta name="description" content="Apply for financial assistance through Prime Ledger Group. Complete our online loan application form and our team will contact you.">
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="icon" type="image/png" href="logo.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --navy: #101f35;
+            --gold: #c5a15b;
+            --cream-dark: #f4f0e8;
+            --slate: #667085;
+            --white: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Montserrat', sans-serif;
+            background: #faf9f6;
+            color: var(--navy);
+        }
+
+        .loan-hero {
+            background: var(--navy);
+            color: var(--white);
+            padding: 85px 20px 75px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .loan-hero::before {
+            content: "";
+            position: absolute;
+            width: 350px;
+            height: 350px;
+            border: 1px solid rgba(197, 161, 91, 0.2);
+            border-radius: 50%;
+            top: -190px;
+            right: -100px;
+        }
+
+        .loan-hero::after {
+            content: "";
+            position: absolute;
+            width: 250px;
+            height: 250px;
+            border: 1px solid rgba(197, 161, 91, 0.15);
+            border-radius: 50%;
+            bottom: -170px;
+            left: -80px;
+        }
+
+        .loan-hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .section__label {
+            display: inline-block;
+            color: var(--gold);
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        .loan-hero h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(42px, 6vw, 65px);
+            font-weight: 600;
+            margin: 0 0 15px;
+        }
+
+        .gold-bar {
+            width: 65px;
+            height: 3px;
+            background: var(--gold);
+            margin: 20px auto;
+        }
+
+        .loan-hero p {
+            color: rgba(255,255,255,0.78);
+            line-height: 1.8;
+            font-size: 14px;
+            max-width: 650px;
+            margin: auto;
+        }
+
+        .loan-section {
+            padding: 70px 20px 90px;
+        }
+
+        .loan-container {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .loan-intro {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .loan-intro h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 36px;
+            font-weight: 600;
+            margin: 0 0 12px;
+            color: var(--navy);
+        }
+
+        .loan-intro p {
+            color: var(--slate);
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .loan-card {
+            background: var(--white);
+            padding: 45px;
+            border-radius: 8px;
+            box-shadow: 0 10px 40px rgba(16, 31, 53, 0.07);
+            border: 1px solid #eeeae2;
+        }
+
+        .form-heading {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 25px;
+            font-weight: 600;
+            color: var(--navy);
+            margin: 0 0 25px;
+            padding-bottom: 13px;
+            border-bottom: 1px solid #eeeae2;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--navy);
+            margin-bottom: 9px;
+        }
+
+        .form-group label span {
+            color: #b33b3b;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 15px;
+            border: 1px solid #dcdfe5;
+            border-radius: 4px;
+            background: #fff;
+            color: var(--navy);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 13px;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(197, 161, 91, 0.12);
+        }
+
+        .form-group textarea {
+            min-height: 130px;
+            resize: vertical;
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: #a0a7b2;
+        }
+
+        .consent-box {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin: 10px 0 25px;
+        }
+
+        .consent-box input {
+            margin-top: 3px;
+            accent-color: var(--gold);
+            width: 16px;
+            height: 16px;
+            flex-shrink: 0;
+        }
+
+        .consent-box label {
+            color: var(--slate);
+            font-size: 11px;
+            line-height: 1.8;
+        }
+
+        .submit-button {
+            width: 100%;
+            border: none;
+            background: var(--navy);
+            color: var(--white);
+            padding: 17px 25px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: background 0.3s, transform 0.2s;
+        }
+
+        .submit-button:hover {
+            background: #1b3555;
+            transform: translateY(-2px);
+        }
+
+        .submit-button:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .form-note {
+            text-align: center;
+            color: var(--slate);
+            font-size: 11px;
+            line-height: 1.8;
+            margin-top: 20px;
+        }
+
+        /* Successful submission message */
+
+        .success-message {
+            display: none;
+            padding: 22px;
+            margin-bottom: 30px;
+            background: #edf7ef;
+            border: 1px solid #c6e5cc;
+            border-left: 4px solid #32834a;
+            border-radius: 5px;
+            color: #245c32;
+        }
+
+        .success-message h3 {
+            margin: 0 0 8px;
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .success-message p {
+            margin: 0;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        .error-message {
+            display: none;
+            padding: 15px;
+            margin-bottom: 20px;
+            background: #fff0f0;
+            border: 1px solid #efcaca;
+            border-radius: 5px;
+            color: #a12b2b;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .gold-divider {
+            width: 45px;
+            height: 2px;
+            background: var(--gold);
+            margin: 0 0 25px;
+        }
+
+        @media (max-width: 650px) {
+            .loan-hero {
+                padding: 65px 20px;
+            }
+
+            .loan-section {
+                padding: 45px 15px 65px;
+            }
+
+            .loan-card {
+                padding: 25px 18px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+
+            .form-group.full-width {
+                grid-column: auto;
+            }
+
+            .loan-intro h2 {
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Website Header -->
+    <div id="header-placeholder"></div>
+
+
+    <!-- Hero Section -->
+    <section class="loan-hero">
+        <div class="loan-hero-content">
+
+            <span class="section__label">Prime Ledger Group</span>
+
+            <h1>Loan Application</h1>
+
+            <div class="gold-bar"></div>
+
+            <p>
+                Take the next step towards your financial goals.
+                Complete the application form below and our team
+                will review your information and contact you.
+            </p>
+
+        </div>
+    </section>
+
+
+    <!-- Loan Application Section -->
+    <section class="loan-section">
+
+        <div class="loan-container">
+
+            <div class="loan-intro">
+
+                <span class="section__label">Get Started</span>
+
+                <h2>Apply for Financial Assistance</h2>
+
+                <div class="gold-bar"></div>
+
+                <p>
+                    Please provide accurate information in all the
+                    required fields to enable us to process your application.
+                </p>
+
+            </div>
+
+
+            <div class="loan-card">
+
+                <!-- SUCCESS MESSAGE -->
+                <div id="successMessage" class="success-message" role="status" aria-live="polite">
+
+                    <h3>Information submitted successfully!</h3>
+
+                    <p>
+                        Thank you for submitting your loan application
+                        to Prime Ledger Group. Your information has been
+                        received, and our team will review your application
+                        and get in touch with you.
+                    </p>
+
+                </div>
+
+
+                <!-- ERROR MESSAGE -->
+                <div id="errorMessage" class="error-message" role="alert">
+                    Your application could not be submitted. Please check
+                    your internet connection and try again. If the problem
+                    continues, contact Prime Ledger Group directly.
+                </div>
+
+
+                <!-- APPLICATION FORM -->
+                <form
+                    id="loanApplicationForm"
+                    action="https://formsubmit.co/ajax/info@primeledger.co.ke"
+                    method="POST"
+                >
+
+                    <!-- FormSubmit Configuration -->
+                    <input type="hidden" name="_subject" value="New Loan Application - Prime Ledger Group">
+
+                    <input type="hidden" name="_template" value="table">
+
+                    <input type="hidden" name="_captcha" value="true">
+
+                    <!-- Spam protection -->
+                    <input type="text" name="_honey" style="display:none">
+
+
+                    <h3 class="form-heading">Personal Information</h3>
+
+                    <div class="gold-divider"></div>
+
+
+                    <div class="form-grid">
+
+                        <!-- Full Names -->
+                        <div class="form-group">
+                            <label for="fullName">
+                                Full Names <span>*</span>
+                            </label>
+
+                            <input
+                                type="text"
+                                id="fullName"
+                                name="Full Names"
+                                placeholder="Enter your full names"
+                                autocomplete="name"
+                                required
+                            >
+                        </div>
+
+
+                        <!-- Phone Number -->
+                        <div class="form-group">
+                            <label for="phone">
+                                Phone Number <span>*</span>
+                            </label>
+
+                            <input
+                                type="tel"
+                                id="phone"
+                                name="Phone Number"
+                                placeholder="e.g. +254 7XX XXX XXX"
+                                autocomplete="tel"
+                                required
+                            >
+                        </div>
+
+
+                        <!-- Email -->
+                        <div class="form-group">
+                            <label for="email">
+                                Email Address <span>*</span>
+                            </label>
+
+                            <input
+                                type="email"
+                                id="email"
+                                name="Email Address"
+                                placeholder="Enter your email address"
+                                autocomplete="email"
+                                required
+                            >
+                        </div>
+
+
+                        <!-- Nationality -->
+                        <div class="form-group">
+                            <label for="nationality">
+                                Nationality <span>*</span>
+                            </label>
+
+                            <input
+                                type="text"
+                                id="nationality"
+                                name="Nationality"
+                                placeholder="Enter your nationality"
+                                required
+                            >
+                        </div>
+
+                    </div>
+
+
+                    <h3 class="form-heading">Loan Details</h3>
+
+                    <div class="gold-divider"></div>
+
+
+                    <div class="form-grid">
+
+                        <!-- Loan Amount -->
+                        <div class="form-group">
+                            <label for="loanAmount">
+                                Loan Amount <span>*</span>
+                            </label>
+
+                            <input
+                                    type="text"
+                                    id="loanAmount"
+                                    name="Loan Amount"
+                                    placeholder="e.g. 2,000,000 or Two Million"
+                                    required
+                            >
+                        </div>
+
+
+                        <!-- Currency -->
+                        <div class="form-group">
+                            <label for="currency">
+                                Currency <span>*</span>
+                            </label>
+
+                            <select
+                                id="currency"
+                                name="Currency"
+                                required
+                            >
+                                <option value="">Select currency</option>
+                                <option value="KES">Kenyan Shilling (KES)</option>
+                                <option value="USD">US Dollar (USD)</option>
+                                <option value="EUR">Euro (EUR)</option>
+                                <option value="GBP">British Pound (GBP)</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+
+                        <!-- Repayment Period -->
+                        <div class="form-group">
+                            <label for="repaymentPeriod">
+                                Repayment Period <span>*</span>
+                            </label>
+
+                            <select
+                                id="repaymentPeriod"
+                                name="Repayment Period"
+                                required
+                            >
+                                <option value="">Select repayment period</option>
+                                <option value="1–3 months">1–3 Months</option>
+                                <option value="3–6 months">3–6 Months</option>
+                                <option value="6–12 months">6–12 Months</option>
+                                <option value="12–24 months">12–24 Months</option>
+                                <option value="24–36 months">24–36 Months</option>
+                                <option value="36–60 months">36–60 Months</option>
+                                <option value="Above 60 months">Above 60 Months</option>
+                            </select>
+                        </div>
+
+
+                        <!-- Loan Purpose -->
+                        <div class="form-group full-width">
+                            <label for="loanPurpose">
+                                Purpose of Loan <span>*</span>
+                            </label>
+
+                            <textarea
+                                id="loanPurpose"
+                                name="Purpose of Loan"
+                                placeholder="Briefly explain the purpose of the loan..."
+                                required
+                            ></textarea>
+                        </div>
+
+                    </div>
+
+
+                    <!-- Declaration -->
+                    <div class="consent-box">
+
+                        <input
+                            type="checkbox"
+                            id="consent"
+                            name="Applicant Declaration"
+                            value="I confirm that the information provided is accurate and consent to its use for processing my loan application."
+                            required
+                        >
+
+                        <label for="consent">
+                            I confirm that the information provided in this
+                            application is accurate and complete to the best
+                            of my knowledge. I consent to Prime Ledger Group
+                            using this information for the purpose of reviewing
+                            and processing my loan application.
+                        </label>
+
+                    </div>
+
+
+                    <!-- Submit Button -->
+                    <button
+                        type="submit"
+                        id="submitButton"
+                        class="submit-button"
+                    >
+                        Submit Application
+                    </button>
+
+
+                   
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Website Footer -->
+    <div id="footer-placeholder"></div>
+
+
+    <!-- Existing Website Components -->
+    <script src="components.js"></script>
+
+
+    <!-- AJAX FORM SUBMISSION -->
+    <script>
+
+        const loanForm = document.getElementById("loanApplicationForm");
+
+        const submitButton = document.getElementById("submitButton");
+
+        const successMessage = document.getElementById("successMessage");
+
+        const errorMessage = document.getElementById("errorMessage");
+
+
+        loanForm.addEventListener("submit", async function(event) {
+
+            event.preventDefault();
+
+            // Hide previous messages
+            successMessage.style.display = "none";
+            errorMessage.style.display = "none";
+
+            // Disable button while submitting
+            submitButton.disabled = true;
+            submitButton.textContent = "Submitting Application...";
+
+            try {
+
+                const response = await fetch(loanForm.action, {
+
+                    method: "POST",
+
+                    body: new FormData(loanForm),
+
+                    headers: {
+                        "Accept": "application/json"
+                    }
+
+                });
+
+
+                const result = await response.json();
+
+
+                if (response.ok && result.success) {
+
+                    // Clear all previously entered information
+                    loanForm.reset();
+
+                    // Display successful submission message
+                    successMessage.style.display = "block";
+
+                    // Scroll to confirmation message
+                    successMessage.scrollIntoView({
+                        behavior: "smooth",
+                        block: "center"
+                    });
+
+                } else {
+
+                    // Display error if submission was unsuccessful
+                    errorMessage.style.display = "block";
+
+                    errorMessage.scrollIntoView({
+                        behavior: "smooth",
+                        block: "center"
+                    });
+
+                }
+
+            } catch (error) {
+
+                // Handle network or server errors
+                errorMessage.style.display = "block";
+
+                errorMessage.scrollIntoView({
+                    behavior: "smooth",
+                    block: "center"
+                });
+
+            } finally {
+
+                // Restore submit button
+                submitButton.disabled = false;
+                submitButton.textContent = "Submit Application";
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>
